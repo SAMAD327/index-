@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NationalCab — A Reliable Way to Travel</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#DC2626',
+                            crimson: '#E11D48',
+                            darkRed: '#B91C1C',
+                            lightRed: '#FEF2F2',
+                            dark: '#111827',
+                            gray: '#4B5563'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased selection:bg-red-600 selection:text-white overflow-x-hidden">
+
+    <!-- ==================== 1. TOP INFO BAR ==================== -->
+    <div class="bg-gray-900 text-white text-xs sm:text-sm py-2.5 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-6">
+                <a href="tel:+18005550199" class="flex items-center gap-2 hover:text-red-400 transition">
+                    <span class="w-5 h-5 rounded-full bg-red-600 flex items-center justify-center text-[10px]">
+                        <i class="fa-solid fa-phone"></i>
+                    </span>
+                    <span class="font-medium">24/7 Hotline: <strong>+1 (800) 555-0199</strong></span>
+                </a>
+                <a href="mailto:dispatch@nationalcab.com" class="hidden md:flex items-center gap-2 hover:text-red-400 transition">
+                    <i class="fa-solid fa-envelope text-red-500"></i>
+                    <span>dispatch@nationalcab.com</span>
+                </a>
+                <span class="hidden lg:flex items-center gap-2 text-gray-300">
+                    <i class="fa-solid fa-location-dot text-red-500"></i>
+                    <span>Serving Metro & Airport Zones 24/7</span>
+                </span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-gray-400 hidden sm:inline">Follow us:</span>
+                <div class="flex items-center gap-3">
+                    <a href="#" aria-label="Facebook" class="text-gray-300 hover:text-red-500 transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter" class="text-gray-300 hover:text-red-500 transition"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Instagram" class="text-gray-300 hover:text-red-500 transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn" class="text-gray-300 hover:text-red-500 transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 group text-left">
+                    <div class="w-11 h-11 rounded-xl bg-red-600 text-white flex items-center justify-center shadow-md shadow-red-600/20 group-hover:bg-red-700 transition">
+                        <i class="fa-solid fa-taxi text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold tracking-tight text-gray-900">NATIONAL<span class="text-red-600">CAB</span></span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-widest text-gray-400 -mt-1">Express City & Airport Taxi</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-7 font-semibold text-sm text-gray-700">
+                    <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-link text-red-600 border-b-2 border-red-600 py-1 transition">Home</button>
+                    <button type="button" onclick="navigateTo('about')" data-nav="about" class="nav-link hover:text-red-600 py-1 border-b-2 border-transparent transition">About Us</button>
+                    <button type="button" onclick="navigateTo('services')" data-nav="services" class="nav-link hover:text-red-600 py-1 border-b-2 border-transparent transition">Services</button>
+                    <button type="button" onclick="navigateTo('fleet')" data-nav="fleet" class="nav-link hover:text-red-600 py-1 border-b-2 border-transparent transition">Fleet & Tariffs</button>
+                    <button type="button" onclick="navigateTo('booking')" data-nav="booking" class="nav-link hover:text-red-600 py-1 border-b-2 border-transparent transition">Book a Cab</button>
+                    <button type="button" onclick="navigateTo('contact')" data-nav="contact" class="nav-link hover:text-red-600 py-1 border-b-2 border-transparent transition">Contact Us</button>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="navigateTo('booking')" class="hidden sm:inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold text-sm px-5 py-3 rounded-xl shadow-lg shadow-red-600/25 transition transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Book Now</span>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border border-gray-200 text-gray-700 hover:bg-red-50 hover:text-red-600 transition">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+            <button type="button" onclick="navigateTo('home')" data-mobile-nav="home" class="mobile-nav-link w-full text-left block px-4 py-2.5 rounded-xl font-semibold text-red-600 bg-red-50">Home</button>
+            <button type="button" onclick="navigateTo('about')" data-mobile-nav="about" class="mobile-nav-link w-full text-left block px-4 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-red-50 hover:text-red-600">About Us</button>
+            <button type="button" onclick="navigateTo('services')" data-mobile-nav="services" class="mobile-nav-link w-full text-left block px-4 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-red-50 hover:text-red-600">Services</button>
+            <button type="button" onclick="navigateTo('fleet')" data-mobile-nav="fleet" class="mobile-nav-link w-full text-left block px-4 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-red-50 hover:text-red-600">Fleet & Tariffs</button>
+            <button type="button" onclick="navigateTo('booking')" data-mobile-nav="booking" class="mobile-nav-link w-full text-left block px-4 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-red-50 hover:text-red-600">Book a Cab</button>
+            <button type="button" onclick="navigateTo('contact')" data-mobile-nav="contact" class="mobile-nav-link w-full text-left block px-4 py-2.5 rounded-xl font-semibold text-gray-700 hover:bg-red-50 hover:text-red-600">Contact Us</button>
+            <div class="pt-2">
+                <button type="button" onclick="navigateTo('booking')" class="w-full flex justify-center items-center gap-2 bg-red-600 text-white font-bold py-3 rounded-xl shadow-md">
+                    <i class="fa-solid fa-taxi"></i> Book a Cab Now
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MULTI-PAGE VIEWS CONTAINER ==================== -->
+    <main id="app-pages">
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 1: HOME PAGE                                                     -->
+        <!-- ===================================================================== -->
+        <div id="page-home" class="page-view">
+            <!-- Hero Section + Quick Live Fare Calculator -->
+            <section class="relative bg-gradient-to-br from-white via-red-50/40 to-gray-100 pt-10 pb-16 lg:py-20 overflow-hidden">
+                <div class="hidden lg:block absolute top-0 right-0 w-1/3 h-full bg-red-600/[0.04] -skew-x-12 transform origin-top-right pointer-events-none"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        <!-- Left Hero Copy -->
+                        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-50 border border-red-200 text-red-600 text-xs font-bold uppercase tracking-wider">
+                                <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+                                Fastest Dispatch in Town • 24/7 Available
+                            </div>
+
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-[1.12] tracking-tight">
+                                A Reliable Way to <span class="text-red-600 underline decoration-red-200 decoration-4 underline-offset-4">Travel</span> Anywhere.
+                            </h1>
+
+                            <p class="text-base sm:text-lg text-gray-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                                Experience punctual pickups, transparent fixed tariffs, and sanitized modern vehicles driven by background-verified professionals.
+                            </p>
+
+                            <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-2 max-w-lg mx-auto lg:mx-0">
+                                <div class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm">
+                                    <div class="text-red-600 font-extrabold text-xl sm:text-2xl">15 Min</div>
+                                    <div class="text-xs text-gray-500 font-medium">Avg. Pickup</div>
+                                </div>
+                                <div class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm">
+                                    <div class="text-red-600 font-extrabold text-xl sm:text-2xl">$0</div>
+                                    <div class="text-xs text-gray-500 font-medium">Surge Pricing</div>
+                                </div>
+                                <div class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm">
+                                    <div class="text-red-600 font-extrabold text-xl sm:text-2xl">4.9 ★</div>
+                                    <div class="text-xs text-gray-500 font-medium">Rider Rating</div>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                                <button type="button" onclick="navigateTo('booking')" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-extrabold px-7 py-4 rounded-2xl shadow-lg shadow-red-600/25 transition">
+                                    <i class="fa-solid fa-taxi"></i>
+                                    <span>Open Full Booking Page</span>
+                                </button>
+                                <button type="button" onclick="navigateTo('fleet')" class="text-sm font-bold text-gray-700 hover:text-red-600 flex items-center gap-2 py-2 px-3 transition">
+                                    <span>Explore Fleet & Tariffs</span>
+                                    <i class="fa-solid fa-arrow-right text-red-600"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Quick Fare Estimator & Instant Transfer Widget -->
+                        <div class="lg:col-span-6">
+                            <div class="bg-white rounded-3xl shadow-2xl shadow-gray-900/10 border border-gray-100 overflow-hidden">
+                                <div class="bg-red-600 px-6 sm:px-8 py-5 text-white flex items-center justify-between">
+                                    <div>
+                                        <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
+                                            <i class="fa-solid fa-calculator"></i> Quick Fare & Ride Widget
+                                        </h2>
+                                        <p class="text-red-100 text-xs sm:text-sm mt-0.5">Calculate fare & jump straight to booking</p>
+                                    </div>
+                                    <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">Instant</span>
+                                </div>
+
+                                <form id="homeQuickForm" class="p-6 sm:p-8 space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Pickup Location *</label>
+                                            <input type="text" id="homePickup" required placeholder="e.g. Terminal 1, Airport"
+                                                class="w-full px-3.5 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:border-red-600 outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Drop-off Location *</label>
+                                            <input type="text" id="homeDropoff" required placeholder="e.g. Grand Central Hotel"
+                                                class="w-full px-3.5 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:border-red-600 outline-none">
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Select Vehicle</label>
+                                            <select id="homeCabType"
+                                                class="w-full px-3.5 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold text-gray-900 focus:bg-white focus:border-red-600 outline-none">
+                                                <option value="standard" data-base="5" data-rate="1.50">Standard Economy ($1.50/km)</option>
+                                                <option value="executive" data-base="10" data-rate="2.20">Executive Sedan ($2.20/km)</option>
+                                                <option value="suv" data-base="15" data-rate="3.00">Luxury SUV 6-Seater ($3.00/km)</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Est. Distance (KM)</label>
+                                            <input type="number" id="homeDistance" min="1" max="500" value="15" required
+                                                class="w-full px-3.5 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-900 focus:bg-white focus:border-red-600 outline-none">
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-red-50/80 border border-red-200 rounded-2xl p-4 flex items-center justify-between">
+                                        <div>
+                                            <span class="block text-xs font-bold uppercase text-gray-500">Estimated Fare</span>
+                                            <span id="homeFareBreakdown" class="text-xs text-gray-600">Base $5.00 + 15 km × $1.50/km</span>
+                                        </div>
+                                        <span id="homeEstimatedFare" class="text-2xl sm:text-3xl font-extrabold text-red-600">$27.50</span>
+                                    </div>
+
+                                    <button type="submit"
+                                        class="w-full bg-red-600 hover:bg-red-700 text-white font-extrabold text-base py-4 rounded-xl shadow-lg shadow-red-600/30 transition flex items-center justify-center gap-2">
+                                        <span>Continue to Booking</span>
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Highlights of Services -->
+            <section class="py-16 bg-white border-t border-gray-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <span class="text-red-600 font-extrabold text-xs uppercase tracking-widest bg-red-50 px-3.5 py-1.5 rounded-full">Core Services</span>
+                            <h2 class="text-3xl font-extrabold text-gray-900 mt-3">Every Ride Covered</h2>
+                        </div>
+                        <button type="button" onclick="navigateTo('services')" class="text-sm font-bold text-red-600 hover:underline flex items-center gap-1.5">
+                            View All 6 Services <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="p-6 rounded-3xl border border-gray-200 hover:border-red-600 transition">
+                            <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-plane-departure"></i></div>
+                            <h3 class="font-extrabold text-lg text-gray-900 mb-1">Airport Transfers</h3>
+                            <p class="text-sm text-gray-600">Flight tracking & 30 mins free terminal waiting.</p>
+                        </div>
+                        <div class="p-6 rounded-3xl border border-gray-200 hover:border-red-600 transition">
+                            <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-city"></i></div>
+                            <h3 class="font-extrabold text-lg text-gray-900 mb-1">City Point-to-Point</h3>
+                            <p class="text-sm text-gray-600">Rapid doorstep pickups across all neighborhoods.</p>
+                        </div>
+                        <div class="p-6 rounded-3xl border border-gray-200 hover:border-red-600 transition">
+                            <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-briefcase"></i></div>
+                            <h3 class="font-extrabold text-lg text-gray-900 mb-1">Corporate Travel</h3>
+                            <p class="text-sm text-gray-600">Executive sedans with monthly company billing.</p>
+                        </div>
+                        <div class="p-6 rounded-3xl border border-gray-200 hover:border-red-600 transition">
+                            <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-road"></i></div>
+                            <h3 class="font-extrabold text-lg text-gray-900 mb-1">Outstation Trips</h3>
+                            <p class="text-sm text-gray-600">Comfortable intercity round-trips at fixed rates.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Cabs Preview -->
+            <section class="py-16 bg-gray-50 border-t border-gray-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <span class="text-red-600 font-extrabold text-xs uppercase tracking-widest bg-red-100/70 px-3.5 py-1.5 rounded-full">Featured Fleet</span>
+                            <h2 class="text-3xl font-extrabold text-gray-900 mt-3">Popular Vehicles & Tariffs</h2>
+                        </div>
+                        <button type="button" onclick="navigateTo('fleet')" class="text-sm font-bold text-red-600 hover:underline flex items-center gap-1.5">
+                            Compare Full Tariff Table <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x360/FEF2F2/DC2626?text=Economy+Cab'" alt="Economy Cab" class="w-full h-40 object-cover rounded-2xl mb-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="font-extrabold text-xl text-gray-900">Standard Economy</h3>
+                                <span class="bg-red-50 text-red-600 font-extrabold text-xs px-3 py-1 rounded-full">$1.50/km</span>
+                            </div>
+                            <p class="text-xs text-gray-500 mb-4">4 Passengers • 2 Luggage • AC</p>
+                            <button type="button" onclick="prefillBooking({ cab: 'standard' })" class="w-full py-2.5 rounded-xl border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white font-bold text-sm transition">Book Economy</button>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-6 border-2 border-red-600 shadow-md">
+                            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x360/FEF2F2/DC2626?text=Executive+Sedan'" alt="Executive Sedan" class="w-full h-40 object-cover rounded-2xl mb-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="font-extrabold text-xl text-gray-900">Executive Sedan</h3>
+                                <span class="bg-red-600 text-white font-extrabold text-xs px-3 py-1 rounded-full">$2.20/km</span>
+                            </div>
+                            <p class="text-xs text-gray-500 mb-4">4 Passengers • 3 Luggage • Free Wi-Fi</p>
+                            <button type="button" onclick="prefillBooking({ cab: 'executive' })" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition">Book Executive</button>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x360/FEF2F2/DC2626?text=Luxury+SUV'" alt="Luxury SUV" class="w-full h-40 object-cover rounded-2xl mb-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="font-extrabold text-xl text-gray-900">Luxury 6-Seater SUV</h3>
+                                <span class="bg-red-50 text-red-600 font-extrabold text-xs px-3 py-1 rounded-full">$3.00/km</span>
+                            </div>
+                            <p class="text-xs text-gray-500 mb-4">6 Passengers • 5 Luggage • XL Comfort</p>
+                            <button type="button" onclick="prefillBooking({ cab: 'suv' })" class="w-full py-2.5 rounded-xl border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white font-bold text-sm transition">Book SUV</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Promo Banner -->
+            <section class="py-12 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-red-600 rounded-3xl p-8 sm:p-10 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl shadow-red-600/20">
+                        <div>
+                            <span class="bg-white/20 text-xs font-bold uppercase px-3 py-1 rounded-full">Limited Time Offer</span>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold mt-2">Get 10% OFF Your Ride With Code <span class="underline">SAVE10</span></h3>
+                            <p class="text-red-100 text-sm mt-1">Apply promo code SAVE10 on our Book a Cab page for instant fare discount.</p>
+                        </div>
+                        <button type="button" onclick="prefillBooking({ promo: 'SAVE10' })" class="shrink-0 bg-white text-red-600 hover:bg-gray-100 font-extrabold px-7 py-4 rounded-2xl shadow-lg transition">
+                            Claim SAVE10 & Book <i class="fa-solid fa-tag ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 2: ABOUT US PAGE                                                 -->
+        <!-- ===================================================================== -->
+        <div id="page-about" class="page-view hidden">
+            <!-- Page Header Banner -->
+            <section class="bg-gray-900 text-white py-14 border-b-4 border-red-600">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-400 mb-2">
+                        <button type="button" onclick="navigateTo('home')" class="hover:underline">Home</button>
+                        <span>/</span>
+                        <span class="text-white">About Us</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold">About <span class="text-red-500">NationalCab</span></h1>
+                    <p class="text-gray-300 mt-3 max-w-2xl">Delivering safe, punctual, and transparent urban & airport transportation since 2012.</p>
+                </div>
+            </section>
+
+            <!-- Company Story & Stats Counter -->
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-6">
+                            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=80"
+                                 onerror="this.src='https://placehold.co/800x550/FEF2F2/DC2626?text=NationalCab+Story'"
+                                 alt="NationalCab Fleet"
+                                 class="w-full h-80 sm:h-96 object-cover rounded-3xl shadow-xl border border-gray-100">
+                        </div>
+                        <div class="lg:col-span-6 space-y-5">
+                            <span class="text-red-600 font-extrabold text-xs uppercase tracking-widest bg-red-50 px-3.5 py-1.5 rounded-full">Our Story</span>
+                            <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Driven by Reliability, Built on Trust</h2>
+                            <p class="text-gray-600 leading-relaxed">
+                                Founded in 2012 with just 12 sedans, NationalCab was created to solve the biggest frustration in city travel: unpredictable fares and late pickups. Today, we operate a modern fleet of over 150 GPS-monitored vehicles across 50+ cities and airport hubs.
+                            </p>
+                            <p class="text-gray-600 leading-relaxed">
+                                Every vehicle in our fleet undergoes daily 25-point mechanical and hygiene inspections, ensuring you step into a clean, comfortable, and climate-controlled cabin every single time.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 4 Stats Counter -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
+                        <div class="bg-red-50/60 border border-red-100 rounded-3xl p-7 text-center">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-red-600">24/7</div>
+                            <div class="text-sm font-bold text-gray-800 mt-1">Live Dispatch Service</div>
+                        </div>
+                        <div class="bg-red-50/60 border border-red-100 rounded-3xl p-7 text-center">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-red-600">150+</div>
+                            <div class="text-sm font-bold text-gray-800 mt-1">Sanitized Modern Cabs</div>
+                        </div>
+                        <div class="bg-red-50/60 border border-red-100 rounded-3xl p-7 text-center">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-red-600">10k+</div>
+                            <div class="text-sm font-bold text-gray-800 mt-1">Happy Monthly Riders</div>
+                        </div>
+                        <div class="bg-red-50/60 border border-red-100 rounded-3xl p-7 text-center">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-red-600">50+</div>
+                            <div class="text-sm font-bold text-gray-800 mt-1">Cities & Airport Zones</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mission, Vision & Safety Standards -->
+            <section class="py-16 bg-gray-50 border-y border-gray-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm">
+                            <div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-bullseye"></i></div>
+                            <h3 class="text-xl font-extrabold text-gray-900 mb-2">Our Mission</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">To provide safe, punctual, and fairly priced cab services where every passenger feels respected and arrives on schedule.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm">
+                            <div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-eye"></i></div>
+                            <h3 class="text-xl font-extrabold text-gray-900 mb-2">Our Vision</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">To lead urban mobility by blending human hospitality with zero-surge transparent technology and low-emission vehicles.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm">
+                            <div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center text-xl mb-5"><i class="fa-solid fa-shield-halved"></i></div>
+                            <h3 class="text-xl font-extrabold text-gray-900 mb-2">Safety Standards</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">100% background-verified chauffeurs, live GPS ride sharing, in-cab SOS buttons, and commercial passenger insurance.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Meet Our Top Drivers -->
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-red-600 font-extrabold text-xs uppercase tracking-widest bg-red-50 px-3.5 py-1.5 rounded-full">Certified Chauffeurs</span>
+                        <h2 class="text-3xl font-extrabold text-gray-900 mt-3">Meet Our Top-Rated Drivers</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-3xl border border-gray-200 p-6 text-center shadow-sm hover:border-red-500 transition">
+                            <div class="w-20 h-20 rounded-full bg-red-600 text-white text-2xl font-extrabold flex items-center justify-center mx-auto mb-4">MR</div>
+                            <h3 class="text-xl font-extrabold text-gray-900">Marcus Reynolds</h3>
+                            <p class="text-xs font-bold text-red-600 uppercase mt-1">Senior Airport Chauffeur • 9 Yrs Exp</p>
+                            <p class="text-sm text-gray-600 mt-3">4,200+ completed airport transfers with a 4.98★ passenger rating.</p>
+                        </div>
+                        <div class="bg-white rounded-3xl border border-gray-200 p-6 text-center shadow-sm hover:border-red-500 transition">
+                            <div class="w-20 h-20 rounded-full bg-gray-900 text-white text-2xl font-extrabold flex items-center justify-center mx-auto mb-4">EL</div>
+                            <h3 class="text-xl font-extrabold text-gray-900">Elena Lin</h3>
+                            <p class="text-xs font-bold text-red-600 uppercase mt-1">Executive Corporate Specialist • 7 Yrs Exp</p>
+                            <p class="text-sm text-gray-600 mt-3">Fluent in English & Mandarin; certified defensive driving instructor.</p>
+                        </div>
+                        <div class="bg-white rounded-3xl border border-gray-200 p-6 text-center shadow-sm hover:border-red-500 transition">
+                            <div class="w-20 h-20 rounded-full bg-red-600 text-white text-2xl font-extrabold flex items-center justify-center mx-auto mb-4">TH</div>
+                            <h3 class="text-xl font-extrabold text-gray-900">Tariq Hassan</h3>
+                            <p class="text-xs font-bold text-red-600 uppercase mt-1">Outstation & SUV Captain • 11 Yrs Exp</p>
+                            <p class="text-sm text-gray-600 mt-3">Highway touring specialist with 350,000+ accident-free kilometers.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 3: SERVICES PAGE                                                 -->
+        <!-- ===================================================================== -->
+        <div id="page-services" class="page-view hidden">
+            <section class="bg-gray-900 text-white py-14 border-b-4 border-red-600">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-400 mb-2">
+                        <button type="button" onclick="navigateTo('home')" class="hover:underline">Home</button>
+                        <span>/</span>
+                        <span class="text-white">Services</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold">Our Taxi & <span class="text-red-500">Chauffeur Services</span></h1>
+                    <p class="text-gray-300 mt-3 max-w-2xl">Select any specialized ride service below to pre-fill your booking instantly.</p>
+                </div>
+            </section>
+
+            <section class="py-16 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        
+                        <!-- Service 1: Airport Transfers -->
+                        <div class="bg-white rounded-3xl p-8 border border-gray-200 hover:border-red-600 shadow-sm flex flex-col justify-between transition">
+                            <div>
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-plane-departure"></i></div>
+                                    <span class="bg-red-50 text-red-600 font-extrabold text-xs px-3 py-1 rounded-full">From $25 Flat</span>
+                                </div>
+                                <h3 class="text-2xl font-extrabold text-gray-900 mb-2">Airport Transfers</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed mb-4">Punctual terminal pickups and drop-offs with real-time flight delay tracking, name-board meet & greet, and 30 minutes free wait time.</p>
+                                <ul class="text-xs text-gray-700 space-y-2 mb-6 font-medium">
+                                    <li><i class="fa-solid fa-check text-red-600 mr-2"></i>All Domestic & International Terminals</li>
+                                    <li><i class="fa-solid fa-check text-red-600 mr-2"></i>Complimentary Luggage Assistance</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="prefillBooking({ rideType: 'Airport Transfer', cab: 'executive' })" class="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition">
+                                Book This Service <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+
+                        <!-- Service 2: City Rides -->
+                        <div class="bg-white rounded-3xl p-8 border border-gray-200 hover:border-red-600 shadow-sm flex flex-col justify-between transition">
+                            <div>
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-city"></i></div>
+                                    <span class="bg-red-50 text-red-600 font-extrabold text-xs px-3 py-1 rounded-full">$1.50 / km</span>
+                                </div>
+                                <h3 class="text-2xl font-extrabold text-gray-900 mb-2">City Point-to-Point Rides</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed mb-4">Quick, reliable everyday cab rides across the city for shopping, hospital visits, dining, or daily office commutes with zero surge pricing.</p>
+                                <ul class="text-xs text-gray-700 space-y-2 mb-6 font-medium">
+                                    <li><i class="fa-solid fa-check text-red-600 mr-2"></i>15-Minute Average Pickup Time</li>
+                                    <li><i class="fa-solid fa-check text-red-600 mr-2"></i>24/7 Availability Rain or Shine</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="prefillBooking({ rideType: 'City Point-to-Point', cab: 'standard' })" class="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition">
+                                Book This Service <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+
+                        <!-- Service 3: Corporate Travel -->
+                        <div class="bg-white rounded-3xl p-8 border border-gray-200 hover:border-red-600 shadow-sm flex flex-col justify-between transition">
+                            <div>
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-briefcase"></i></div>
+                                    <span class="bg-red-50 text-red-600 font-extrabold text-xs px-3 py-1 rounded-full">$2.20 / km</span>
+                                </div>
+                                <h3 class="text-2xl font-extrabold text-gray-900 mb-2">Corporate Travel</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed mb-4">Executive-class sedans with free Wi-Fi, uniformed chauffeurs, priority dispatch, and consolidated monthly GST/VAT billing for businesses.</p>
+                                <ul class="text-xs text-gray-700 space-y-2 mb-6 font-medium">
+                                    <li><i class="fa-solid fa-check text-red-600 mr-2"></i>Dedicated Account Manager</li>
+                                    <li><i class="fa-solid fa-check text-red-600 mr-2"></i>VIP Client Pickup Protocol</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="prefillBooking({ rideType: 'Corporate Travel', cab: 'executive' })" class="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition">
+                                Book This Service <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+
+                        <!-- Service 4: Outstation Trips -->
+                        <div class="bg-white rounded-3xl p-8 border border-gray-200 hover:border-red-600 shadow-sm flex flex-col justify-between transition">
+                            <div>
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-road"></i></div>
+                                    <span class="bg-red-50 text-red-600 font-extrabold text-xs px-3 py-1 rounded-full">From $99 / Day</span>
+                                </div>
+                                <h3 class="text-2xl font-extrabold text-gray-900 mb-2">Outstation & Intercity</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed mb-4">Planning a weekend getaway or intercity business visit? Enjoy comfortable highway cruising with experienced long-distance chauffeurs.</p>
+                                <ul class="text-xs text-gray-700 space-y-2 mb-6 font-medium">
+                                    <li><i class="fa-solid fa-check text-red-600 mr-2"></i>One-Way & Round-Trip Packages</li>
+                                    <li><i class="fa-solid fa-check text-red-600 mr-2"></i>Spacious Sedans & 6-Seater SUVs</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="prefillBooking({ rideType: 'Outstation Trip', cab: 'suv', distance: 80 })" class="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition">
+                                Book This Service <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+
+                        <!-- Service 5: Event Chauffeur -->
+                        <div class="bg-white rounded-3xl p-8 border border-gray-200 hover:border-red-600 shadow-sm flex flex-col justify-between transition">
+                            <div>
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-champagne-glasses"></i></div>
+                                    <span class="bg-red-50 text-red-600 font-extrabold text-xs px-3 py-1 rounded-full">$45 / Hour</span>
+                                </div>
+                                <h3 class="text-2xl font-extrabold text-gray-900 mb-2">Event & Wedding Chauffeur</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed mb-4">Polished luxury sedans and SUVs on standby for weddings, galas, conferences, and VIP guest shuttles with custom coordination.</p>
+                                <ul class="text-xs text-gray-700 space-y-2 mb-6 font-medium">
+                                    <li><i class="fa-solid fa-check text-red-600 mr-2"></i>Hourly Standby Packages</li>
+                                    <li><i class="fa-solid fa-check text-red-600 mr-2"></i>Multi-Vehicle Fleet Coordination</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="prefillBooking({ rideType: 'Event Chauffeur', cab: 'suv' })" class="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition">
+                                Book This Service <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+
+                        <!-- Service 6: Parcel Delivery -->
+                        <div class="bg-white rounded-3xl p-8 border border-gray-200 hover:border-red-600 shadow-sm flex flex-col justify-between transition">
+                            <div>
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-box-open"></i></div>
+                                    <span class="bg-red-50 text-red-600 font-extrabold text-xs px-3 py-1 rounded-full">From $12 Flat</span>
+                                </div>
+                                <h3 class="text-2xl font-extrabold text-gray-900 mb-2">Same-Day Parcel Delivery</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed mb-4">Urgent documents, medical supplies, or fragile packages delivered door-to-door across town within 60 minutes with OTP handover verification.</p>
+                                <ul class="text-xs text-gray-700 space-y-2 mb-6 font-medium">
+                                    <li><i class="fa-solid fa-check text-red-600 mr-2"></i>Live GPS Tracking & OTP Proof</li>
+                                    <li><i class="fa-solid fa-check text-red-600 mr-2"></i>Safe Trunk Transport</li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="prefillBooking({ rideType: 'Express Parcel Delivery', cab: 'standard' })" class="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition">
+                                Book This Service <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 4: OUR FLEET & TARIFF PAGE                                       -->
+        <!-- ===================================================================== -->
+        <div id="page-fleet" class="page-view hidden">
+            <section class="bg-gray-900 text-white py-14 border-b-4 border-red-600">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-400 mb-2">
+                        <button type="button" onclick="navigateTo('home')" class="hover:underline">Home</button>
+                        <span>/</span>
+                        <span class="text-white">Fleet & Tariffs</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold">Our Fleet & <span class="text-red-500">Tariff Rates</span></h1>
+                    <p class="text-gray-300 mt-3 max-w-2xl">Filter our sanitized vehicles by category and compare upfront per-kilometer tariff rates.</p>
+                </div>
+            </section>
+
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Category Filter Tabs -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+                        <div class="inline-flex flex-wrap gap-2 bg-gray-100 p-1.5 rounded-2xl">
+                            <button type="button" data-filter="all" class="fleet-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-red-600 text-white shadow-sm transition">All Vehicles</button>
+                            <button type="button" data-filter="standard" class="fleet-tab px-5 py-2.5 rounded-xl text-sm font-bold text-gray-700 hover:text-red-600 transition">Economy</button>
+                            <button type="button" data-filter="executive" class="fleet-tab px-5 py-2.5 rounded-xl text-sm font-bold text-gray-700 hover:text-red-600 transition">Executive Sedan</button>
+                            <button type="button" data-filter="suv" class="fleet-tab px-5 py-2.5 rounded-xl text-sm font-bold text-gray-700 hover:text-red-600 transition">Luxury SUV</button>
+                        </div>
+                        <span class="text-xs font-bold text-gray-500">All rates include fuel, chauffeur & commercial insurance</span>
+                    </div>
+
+                    <!-- Fleet Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                        <!-- Economy Card -->
+                        <div data-category="standard" class="fleet-card bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm hover:border-red-500 transition flex flex-col">
+                            <div class="relative bg-gray-50 p-6 h-56">
+                                <span class="absolute top-4 left-4 bg-white border border-gray-200 text-gray-800 text-xs font-extrabold px-3 py-1 rounded-full">ECONOMY</span>
+                                <span class="absolute top-4 right-4 bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">$1.50 / km</span>
+                                <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/600x360/FEF2F2/DC2626?text=Standard+Economy'" alt="Economy Cab" class="w-full h-44 object-cover rounded-2xl">
+                            </div>
+                            <div class="p-7 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-2xl font-extrabold text-gray-900">Standard City Cab</h3>
+                                    <p class="text-sm text-gray-500 mt-1">Toyota Corolla / Hyundai Elantra</p>
+                                    <div class="grid grid-cols-3 gap-2 my-5 py-3.5 px-3 bg-gray-50 rounded-2xl text-center border border-gray-100">
+                                        <div><i class="fa-solid fa-user-group text-red-600"></i><span class="block text-xs font-bold mt-1">4 Pax</span></div>
+                                        <div class="border-x border-gray-200"><i class="fa-solid fa-suitcase-rolling text-red-600"></i><span class="block text-xs font-bold mt-1">2 Bags</span></div>
+                                        <div><i class="fa-solid fa-snowflake text-red-600"></i><span class="block text-xs font-bold mt-1">Climate AC</span></div>
+                                    </div>
+                                    <div class="space-y-2 text-sm text-gray-600 mb-6">
+                                        <div class="flex justify-between"><span>Base Flag-Down:</span><strong class="text-gray-900">$5.00</strong></div>
+                                        <div class="flex justify-between"><span>Per Kilometer:</span><strong class="text-red-600">$1.50 / km</strong></div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="prefillBooking({ cab: 'standard' })" class="w-full py-3.5 rounded-xl border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white font-extrabold text-sm transition">Book Economy Cab</button>
+                            </div>
+                        </div>
+
+                        <!-- Executive Sedan Card -->
+                        <div data-category="executive" class="fleet-card bg-white rounded-3xl border-2 border-red-600 overflow-hidden shadow-xl shadow-red-600/10 flex flex-col">
+                            <div class="bg-red-600 text-white text-center text-[11px] font-extrabold uppercase tracking-widest py-1.5">Most Popular Choice</div>
+                            <div class="relative bg-red-50/40 p-6 h-56">
+                                <span class="absolute top-4 left-4 bg-gray-900 text-white text-xs font-extrabold px-3 py-1 rounded-full">EXECUTIVE</span>
+                                <span class="absolute top-4 right-4 bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">$2.20 / km</span>
+                                <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/600x360/FEF2F2/DC2626?text=Executive+Sedan'" alt="Executive Sedan" class="w-full h-44 object-cover rounded-2xl">
+                            </div>
+                            <div class="p-7 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-2xl font-extrabold text-gray-900">Executive Sedan</h3>
+                                    <p class="text-sm text-gray-500 mt-1">Toyota Camry / Honda Accord</p>
+                                    <div class="grid grid-cols-3 gap-2 my-5 py-3.5 px-3 bg-red-50/60 rounded-2xl text-center border border-red-100">
+                                        <div><i class="fa-solid fa-user-group text-red-600"></i><span class="block text-xs font-bold mt-1">4 Pax</span></div>
+                                        <div class="border-x border-red-200"><i class="fa-solid fa-suitcase-rolling text-red-600"></i><span class="block text-xs font-bold mt-1">3 Bags</span></div>
+                                        <div><i class="fa-solid fa-wifi text-red-600"></i><span class="block text-xs font-bold mt-1">Free Wi-Fi</span></div>
+                                    </div>
+                                    <div class="space-y-2 text-sm text-gray-600 mb-6">
+                                        <div class="flex justify-between"><span>Base Flag-Down:</span><strong class="text-gray-900">$10.00</strong></div>
+                                        <div class="flex justify-between"><span>Per Kilometer:</span><strong class="text-red-600">$2.20 / km</strong></div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="prefillBooking({ cab: 'executive' })" class="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm transition">Book Executive Sedan</button>
+                            </div>
+                        </div>
+
+                        <!-- Luxury SUV Card -->
+                        <div data-category="suv" class="fleet-card bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm hover:border-red-500 transition flex flex-col">
+                            <div class="relative bg-gray-50 p-6 h-56">
+                                <span class="absolute top-4 left-4 bg-white border border-gray-200 text-gray-800 text-xs font-extrabold px-3 py-1 rounded-full">6-SEATER SUV</span>
+                                <span class="absolute top-4 right-4 bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">$3.00 / km</span>
+                                <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/600x360/FEF2F2/DC2626?text=Luxury+SUV'" alt="Luxury SUV" class="w-full h-44 object-cover rounded-2xl">
+                            </div>
+                            <div class="p-7 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-2xl font-extrabold text-gray-900">Luxury Family SUV</h3>
+                                    <p class="text-sm text-gray-500 mt-1">Chevrolet Suburban / Highlander</p>
+                                    <div class="grid grid-cols-3 gap-2 my-5 py-3.5 px-3 bg-gray-50 rounded-2xl text-center border border-gray-100">
+                                        <div><i class="fa-solid fa-user-group text-red-600"></i><span class="block text-xs font-bold mt-1">6 Pax</span></div>
+                                        <div class="border-x border-gray-200"><i class="fa-solid fa-suitcase-rolling text-red-600"></i><span class="block text-xs font-bold mt-1">5 Bags</span></div>
+                                        <div><i class="fa-solid fa-snowflake text-red-600"></i><span class="block text-xs font-bold mt-1">Dual AC</span></div>
+                                    </div>
+                                    <div class="space-y-2 text-sm text-gray-600 mb-6">
+                                        <div class="flex justify-between"><span>Base Flag-Down:</span><strong class="text-gray-900">$15.00</strong></div>
+                                        <div class="flex justify-between"><span>Per Kilometer:</span><strong class="text-red-600">$3.00 / km</strong></div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="prefillBooking({ cab: 'suv' })" class="w-full py-3.5 rounded-xl border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white font-extrabold text-sm transition">Book Luxury SUV</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Complete Tariff Rate Comparison Table -->
+                    <div class="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
+                        <div class="bg-gray-900 text-white px-6 py-5 flex items-center justify-between">
+                            <h3 class="text-lg sm:text-xl font-extrabold">Tariff Rate Comparison Table</h3>
+                            <span class="text-xs bg-red-600 px-3 py-1 rounded-full font-bold">2026 Fixed Tariffs</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-red-50 text-gray-900 font-extrabold border-b border-red-100">
+                                        <th class="py-4 px-6">Cab Category</th>
+                                        <th class="py-4 px-6">Passengers / Bags</th>
+                                        <th class="py-4 px-6">Base Fare</th>
+                                        <th class="py-4 px-6">Per KM Rate</th>
+                                        <th class="py-4 px-6">Airport Free Wait</th>
+                                        <th class="py-4 px-6">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="py-4 px-6 font-bold text-gray-900">Standard Economy</td>
+                                        <td class="py-4 px-6 text-gray-600">4 Pax / 2 Bags</td>
+                                        <td class="py-4 px-6 font-bold">$5.00</td>
+                                        <td class="py-4 px-6 font-extrabold text-red-600">$1.50 / km</td>
+                                        <td class="py-4 px-6 text-gray-600">15 Mins</td>
+                                        <td class="py-4 px-6"><button type="button" onclick="prefillBooking({ cab: 'standard' })" class="text-red-600 font-bold hover:underline">Book Now →</button></td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 bg-red-50/20">
+                                        <td class="py-4 px-6 font-bold text-gray-900">Executive Sedan</td>
+                                        <td class="py-4 px-6 text-gray-600">4 Pax / 3 Bags</td>
+                                        <td class="py-4 px-6 font-bold">$10.00</td>
+                                        <td class="py-4 px-6 font-extrabold text-red-600">$2.20 / km</td>
+                                        <td class="py-4 px-6 text-gray-600">30 Mins</td>
+                                        <td class="py-4 px-6"><button type="button" onclick="prefillBooking({ cab: 'executive' })" class="text-red-600 font-bold hover:underline">Book Now →</button></td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="py-4 px-6 font-bold text-gray-900">Luxury Family SUV</td>
+                                        <td class="py-4 px-6 text-gray-600">6 Pax / 5 Bags</td>
+                                        <td class="py-4 px-6 font-bold">$15.00</td>
+                                        <td class="py-4 px-6 font-extrabold text-red-600">$3.00 / km</td>
+                                        <td class="py-4 px-6 text-gray-600">45 Mins</td>
+                                        <td class="py-4 px-6"><button type="button" onclick="prefillBooking({ cab: 'suv' })" class="text-red-600 font-bold hover:underline">Book Now →</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 5: BOOK A CAB PAGE                                               -->
+        <!-- ===================================================================== -->
+        <div id="page-booking" class="page-view hidden">
+            <section class="bg-gray-900 text-white py-12 border-b-4 border-red-600">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-400 mb-2">
+                        <button type="button" onclick="navigateTo('home')" class="hover:underline">Home</button>
+                        <span>/</span>
+                        <span class="text-white">Book a Cab</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold">Reserve Your <span class="text-red-500">NationalCab</span></h1>
+                    <p class="text-gray-300 mt-2">Complete the ride details below for instant dispatch and fixed fare confirmation.</p>
+                </div>
+            </section>
+
+            <section class="py-14 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <form id="cabBookingForm" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        
+                        <!-- Left 7 Cols: Ride Details Form -->
+                        <div class="lg:col-span-7 bg-white rounded-3xl shadow-lg border border-gray-100 p-6 sm:p-8 space-y-5">
+                            <h2 class="text-xl font-extrabold text-gray-900 border-b border-gray-100 pb-4 flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-red-600 text-white text-sm flex items-center justify-center">1</span>
+                                Trip & Passenger Information
+                            </h2>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="rideType" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Ride Service Type *</label>
+                                    <select id="rideType" class="w-full px-3.5 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold text-gray-900 focus:bg-white focus:border-red-600 outline-none">
+                                        <option value="City Point-to-Point">City Point-to-Point</option>
+                                        <option value="Airport Transfer">Airport Transfer</option>
+                                        <option value="Corporate Travel">Corporate Travel</option>
+                                        <option value="Outstation Trip">Outstation Trip</option>
+                                        <option value="Event Chauffeur">Event Chauffeur</option>
+                                        <option value="Express Parcel Delivery">Express Parcel Delivery</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="cabType" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Select Vehicle Class *</label>
+                                    <select id="cabType" class="w-full px-3.5 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold text-gray-900 focus:bg-white focus:border-red-600 outline-none">
+                                        <option value="standard" data-base="5" data-rate="1.50" data-name="Standard Economy">Standard Economy ($1.50/km)</option>
+                                        <option value="executive" data-base="10" data-rate="2.20" data-name="Executive Sedan">Executive Sedan ($2.20/km)</option>
+                                        <option value="suv" data-base="15" data-rate="3.00" data-name="Luxury SUV (6-Seater)">Luxury SUV 6-Seater ($3.00/km)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="pickup" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Pickup Address *</label>
+                                    <input type="text" id="pickup" required placeholder="e.g. Terminal 1, JFK Airport"
+                                        class="w-full px-3.5 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:border-red-600 outline-none">
+                                </div>
+
+                                <div>
+                                    <label for="dropoff" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Drop-off Address *</label>
+                                    <input type="text" id="dropoff" required placeholder="e.g. Downtown Grand Hotel"
+                                        class="w-full px-3.5 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:border-red-600 outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="datetime" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Pickup Date & Time *</label>
+                                    <input type="datetime-local" id="datetime" required
+                                        class="w-full px-3.5 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:border-red-600 outline-none">
+                                </div>
+
+                                <div>
+                                    <label for="distance" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Estimated Distance (KM) *</label>
+                                    <input type="number" id="distance" min="1" max="1000" value="15" required
+                                        class="w-full px-3.5 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-900 focus:bg-white focus:border-red-600 outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="passengerName" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Passenger Name *</label>
+                                    <input type="text" id="passengerName" required placeholder="Full Name"
+                                        class="w-full px-3.5 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:border-red-600 outline-none">
+                                </div>
+
+                                <div>
+                                    <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Mobile Number (For SMS) *</label>
+                                    <input type="tel" id="phone" required placeholder="+1 (555) 234-5678"
+                                        class="w-full px-3.5 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:bg-white focus:border-red-600 outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right 5 Cols: Live Fare Breakdown & Promo Code Card -->
+                        <div class="lg:col-span-5 bg-white rounded-3xl shadow-xl border-2 border-red-600 overflow-hidden">
+                            <div class="bg-red-600 px-6 py-5 text-white">
+                                <h2 class="text-xl font-extrabold flex items-center gap-2">
+                                    <i class="fa-solid fa-receipt"></i> Live Fare Summary
+                                </h2>
+                                <p class="text-red-100 text-xs mt-0.5">Guaranteed fixed rate • Pay driver or card</p>
+                            </div>
+
+                            <div class="p-6 sm:p-7 space-y-5">
+                                <!-- Promo Code Input -->
+                                <div>
+                                    <label for="promoInput" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Promo Code (Try: SAVE10 or CAB15)</label>
+                                    <div class="flex gap-2">
+                                        <input type="text" id="promoInput" placeholder="Enter code e.g. SAVE10"
+                                            class="flex-1 px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold uppercase focus:bg-white focus:border-red-600 outline-none">
+                                        <button type="button" id="applyPromoBtn" class="px-4 py-2.5 bg-gray-900 hover:bg-red-600 text-white font-bold text-xs rounded-xl transition">Apply</button>
+                                    </div>
+                                    <p id="promoFeedback" class="text-xs mt-1.5 hidden font-semibold"></p>
+                                </div>
+
+                                <!-- Breakdown Lines -->
+                                <div class="bg-gray-50 rounded-2xl p-4 space-y-2.5 text-sm border border-gray-100">
+                                    <div class="flex justify-between text-gray-600">
+                                        <span>Base Flag-Down Fare:</span>
+                                        <strong id="summaryBase" class="text-gray-900">$5.00</strong>
+                                    </div>
+                                    <div class="flex justify-between text-gray-600">
+                                        <span id="summaryDistanceLabel">Distance (15 km × $1.50):</span>
+                                        <strong id="summaryDistanceCost" class="text-gray-900">$22.50</strong>
+                                    </div>
+                                    <div id="discountRow" class="hidden flex justify-between text-green-600 font-semibold">
+                                        <span id="discountLabel">Promo Discount:</span>
+                                        <strong id="summaryDiscount">-$0.00</strong>
+                                    </div>
+                                    <div class="flex justify-between border-t border-gray-200 pt-3 text-base">
+                                        <span class="font-extrabold text-gray-900">Total Payable Fare:</span>
+                                        <strong id="estimatedFare" class="text-2xl font-extrabold text-red-600">$27.50</strong>
+                                    </div>
+                                </div>
+
+                                <button type="submit"
+                                    class="w-full bg-red-600 hover:bg-red-700 text-white font-extrabold text-base py-4 rounded-xl shadow-lg shadow-red-600/30 transition flex items-center justify-center gap-2">
+                                    <span>Confirm & Book Taxi</span>
+                                    <i class="fa-solid fa-check-circle"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 6: CONTACT US PAGE                                               -->
+        <!-- ===================================================================== -->
+        <div id="page-contact" class="page-view hidden">
+            <section class="bg-gray-900 text-white py-14 border-b-4 border-red-600">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-400 mb-2">
+                        <button type="button" onclick="navigateTo('home')" class="hover:underline">Home</button>
+                        <span>/</span>
+                        <span class="text-white">Contact Us</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold">24/7 Dispatch & <span class="text-red-500">Customer Support</span></h1>
+                    <p class="text-gray-300 mt-3 max-w-2xl">Need immediate booking help, lost & found assistance, or a corporate account quote? Reach out anytime.</p>
+                </div>
+            </section>
+
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                        
+                        <!-- Left 5 Cols: Contact Info & FAQ Accordion -->
+                        <div class="lg:col-span-5 space-y-8">
+                            <div class="space-y-4">
+                                <h2 class="text-2xl font-extrabold text-gray-900">Get In Touch</h2>
+                                <div class="bg-red-50 border border-red-100 rounded-2xl p-5 flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-phone-volume"></i></div>
+                                    <div>
+                                        <div class="text-xs font-bold uppercase text-red-600">24/7 Emergency & Booking Hotline</div>
+                                        <a href="tel:+18005550199" class="text-xl font-extrabold text-gray-900 hover:text-red-600">+1 (800) 555-0199</a>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-gray-900 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+                                    <div>
+                                        <div class="text-xs font-bold uppercase text-gray-500">Headquarters & Dispatch Center</div>
+                                        <p class="text-sm font-bold text-gray-900 mt-0.5">742 Metro Plaza, Suite 200, Central Business District</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-xl bg-gray-900 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope"></i></div>
+                                    <div>
+                                        <div class="text-xs font-bold uppercase text-gray-500">Email Support</div>
+                                        <p class="text-sm font-bold text-gray-900 mt-0.5">dispatch@nationalcab.com</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ Accordion -->
+                            <div class="space-y-3">
+                                <h3 class="text-xl font-extrabold text-gray-900">Frequently Asked Questions</h3>
+                                
+                                <div class="border border-gray-200 rounded-2xl overflow-hidden">
+                                    <button type="button" class="faq-toggle w-full px-5 py-4 text-left font-bold text-sm text-gray-900 flex justify-between items-center bg-gray-50 hover:bg-red-50 transition">
+                                        <span>Do you charge extra for flight delays?</span>
+                                        <i class="fa-solid fa-chevron-down text-red-600 text-xs transition-transform"></i>
+                                    </button>
+                                    <div class="faq-content hidden px-5 py-4 text-xs text-gray-600 leading-relaxed bg-white border-t border-gray-100">
+                                        No. We track your flight number in real time and adjust your pickup schedule automatically, plus include up to 30–45 minutes of free waiting time.
+                                    </div>
+                                </div>
+
+                                <div class="border border-gray-200 rounded-2xl overflow-hidden">
+                                    <button type="button" class="faq-toggle w-full px-5 py-4 text-left font-bold text-sm text-gray-900 flex justify-between items-center bg-gray-50 hover:bg-red-50 transition">
+                                        <span>Are your tariff rates fixed or metered?</span>
+                                        <i class="fa-solid fa-chevron-down text-red-600 text-xs transition-transform"></i>
+                                    </button>
+                                    <div class="faq-content hidden px-5 py-4 text-xs text-gray-600 leading-relaxed bg-white border-t border-gray-100">
+                                        All online bookings receive an upfront fixed fare based on our published base + per-kilometer rate with zero peak-hour surge pricing.
+                                    </div>
+                                </div>
+
+                                <div class="border border-gray-200 rounded-2xl overflow-hidden">
+                                    <button type="button" class="faq-toggle w-full px-5 py-4 text-left font-bold text-sm text-gray-900 flex justify-between items-center bg-gray-50 hover:bg-red-50 transition">
+                                        <span>Can I cancel or reschedule my cab?</span>
+                                        <i class="fa-solid fa-chevron-down text-red-600 text-xs transition-transform"></i>
+                                    </button>
+                                    <div class="faq-content hidden px-5 py-4 text-xs text-gray-600 leading-relaxed bg-white border-t border-gray-100">
+                                        Yes! Free cancellation or rescheduling is available up to 30 minutes before your scheduled pickup time.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right 7 Cols: Interactive Contact Form -->
+                        <div class="lg:col-span-7 bg-gray-50 rounded-3xl p-6 sm:p-10 border border-gray-200">
+                            <h2 class="text-2xl font-extrabold text-gray-900 mb-2">Send Us a Message</h2>
+                            <p class="text-sm text-gray-600 mb-6">Have a question about corporate billing, lost items, or custom group bookings? Fill out the form below.</p>
+
+                            <form id="contactSupportForm" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase text-gray-600 mb-1.5">Your Name *</label>
+                                        <input type="text" required placeholder="John Doe" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm focus:border-red-600 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase text-gray-600 mb-1.5">Email Address *</label>
+                                        <input type="email" required placeholder="john@example.com" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm focus:border-red-600 outline-none">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-gray-600 mb-1.5">Subject *</label>
+                                    <select class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-semibold focus:border-red-600 outline-none">
+                                        <option>General Ride Inquiry</option>
+                                        <option>Corporate Account Setup</option>
+                                        <option>Lost & Found Item</option>
+                                        <option>Driver Feedback</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-gray-600 mb-1.5">Message *</label>
+                                    <textarea rows="4" required placeholder="How can our dispatch team assist you?" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm focus:border-red-600 outline-none"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-extrabold px-8 py-3.5 rounded-xl shadow-md transition">
+                                    Send Message <i class="fa-solid fa-paper-plane ml-1.5"></i>
+                                </button>
+
+                                <div id="contactSuccessBanner" class="hidden bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-xl text-sm font-semibold">
+                                    <i class="fa-solid fa-circle-check text-green-600 mr-1.5"></i> Thank you! Your message has been received by our 24/7 support desk.
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-10 border-t-4 border-red-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+                
+                <!-- Brand Col -->
+                <div class="space-y-4">
+                    <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left">
+                        <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center">
+                            <i class="fa-solid fa-taxi text-lg"></i>
+                        </div>
+                        <span class="text-2xl font-extrabold text-white">NATIONAL<span class="text-red-500">CAB</span></span>
+                    </button>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Your trusted 24/7 city and airport taxi partner. Clean vehicles, verified chauffeurs, and transparent tariff rates on every ride.
+                    </p>
+                </div>
+
+                <!-- Pages Navigation -->
+                <div>
+                    <h4 class="text-white font-extrabold text-base mb-4">Pages</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button type="button" onclick="navigateTo('home')" class="hover:text-red-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-red-500"></i> Home</button></li>
+                        <li><button type="button" onclick="navigateTo('about')" class="hover:text-red-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-red-500"></i> About Us</button></li>
+                        <li><button type="button" onclick="navigateTo('services')" class="hover:text-red-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-red-500"></i> Our Services</button></li>
+                        <li><button type="button" onclick="navigateTo('fleet')" class="hover:text-red-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-red-500"></i> Fleet & Tariffs</button></li>
+                        <li><button type="button" onclick="navigateTo('booking')" class="hover:text-red-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-red-500"></i> Book a Cab</button></li>
+                        <li><button type="button" onclick="navigateTo('contact')" class="hover:text-red-500 transition flex items-center gap-2"><i class="fa-solid fa-chevron-right text-[10px] text-red-500"></i> Contact Us</button></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-extrabold text-base mb-4">Dispatch & Contact</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-red-500 mt-1"></i>
+                            <span>742 Metro Plaza, Suite 200, Central Business District</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-red-500"></i>
+                            <a href="tel:+18005550199" class="hover:text-white font-semibold">+1 (800) 555-0199 (24/7)</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-red-500"></i>
+                            <a href="mailto:dispatch@nationalcab.com" class="hover:text-white">dispatch@nationalcab.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Signup -->
+                <div>
+                    <h4 class="text-white font-extrabold text-base mb-4">Promo & Tariff Alerts</h4>
+                    <p class="text-sm text-gray-400 mb-4">Subscribe for 15% off your first airport transfer.</p>
+                    <form id="newsletterForm" class="space-y-2.5">
+                        <input type="email" id="newsletterEmail" required placeholder="Enter your email address"
+                            class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 text-white text-sm placeholder-gray-400 focus:border-red-500 outline-none">
+                        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold text-sm py-3 rounded-xl transition">
+                            Subscribe Now
+                        </button>
+                    </form>
+                    <p id="newsletterMsg" class="text-xs text-green-400 mt-2 hidden">Thanks for subscribing! Use code <strong>CAB15</strong>.</p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                <p>&copy; 2026 NationalCab Taxi Services. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <button type="button" onclick="navigateTo('about')" class="hover:text-gray-300">Safety Policy</button>
+                    <button type="button" onclick="navigateTo('fleet')" class="hover:text-gray-300">Tariff Terms</button>
+                    <button type="button" onclick="navigateTo('contact')" class="hover:text-gray-300">Support Desk</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOOKING CONFIRMATION MODAL ==================== -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-900/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-gray-100">
+            <div class="bg-red-600 p-6 text-white text-center relative">
+                <div class="w-16 h-16 rounded-full bg-white text-red-600 flex items-center justify-center mx-auto text-3xl shadow-lg mb-3">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold">Cab Booking Confirmed!</h3>
+                <p class="text-red-100 text-xs mt-1">Booking Ref: <strong id="modalRef">#NC-84920</strong></p>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div class="bg-gray-50 rounded-2xl p-4 space-y-2.5 text-sm border border-gray-100">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Service:</span>
+                        <strong id="modalService" class="text-gray-900">-</strong>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Pickup:</span>
+                        <strong id="modalPickup" class="text-gray-900 text-right max-w-[60%] truncate">-</strong>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Drop-off:</span>
+                        <strong id="modalDropoff" class="text-gray-900 text-right max-w-[60%] truncate">-</strong>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Date & Time:</span>
+                        <strong id="modalDateTime" class="text-gray-900">-</strong>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Cab Class:</span>
+                        <strong id="modalCab" class="text-red-600">-</strong>
+                    </div>
+                    <div class="flex justify-between border-t border-gray-200 pt-2">
+                        <span class="text-gray-700 font-bold">Total Confirmed Fare:</span>
+                        <strong id="modalFare" class="text-lg font-extrabold text-red-600">$0.00</strong>
+                    </div>
+                </div>
+
+                <p class="text-xs text-gray-500 text-center">
+                    Driver & vehicle details are being sent via SMS to <strong id="modalPhone" class="text-gray-800">-</strong>.
+                </p>
+
+                <button type="button" id="closeModalBtn"
+                    class="w-full bg-gray-900 hover:bg-red-600 text-white font-bold py-3.5 rounded-xl transition">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MULTI-PAGE ROUTER & INTERACTIVE JS ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let discountPercent = 0;
+
+            // 1. Multi-Page Client-Side Router
+            window.navigateTo = function(pageId) {
+                // Hide all page views
+                document.querySelectorAll('.page-view').forEach(view => {
+                    view.classList.add('hidden');
+                });
+
+                // Show target page view
+                const targetPage = document.getElementById(`page-${pageId}`);
+                if (targetPage) {
+                    targetPage.classList.remove('hidden');
+                }
+
+                // Update Desktop Nav Active Styles
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    if (link.getAttribute('data-nav') === pageId) {
+                        link.classList.add('text-red-600', 'border-red-600');
+                        link.classList.remove('border-transparent');
+                    } else {
+                        link.classList.remove('text-red-600', 'border-red-600');
+                        link.classList.add('border-transparent');
+                    }
+                });
+
+                // Update Mobile Nav Active Styles
+                document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                    if (link.getAttribute('data-mobile-nav') === pageId) {
+                        link.classList.add('text-red-600', 'bg-red-50');
+                        link.classList.remove('text-gray-700');
+                    } else {
+                        link.classList.remove('text-red-600', 'bg-red-50');
+                        link.classList.add('text-gray-700');
+                    }
+                });
+
+                // Close mobile drawer if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+
+                // Smooth scroll to top on page change
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            // 2. Helper to pre-fill Booking Page from Home, Services, or Fleet
+            window.prefillBooking = function(options = {}) {
+                if (options.cab) {
+                    document.getElementById('cabType').value = options.cab;
+                }
+                if (options.rideType) {
+                    document.getElementById('rideType').value = options.rideType;
+                }
+                if (options.pickup) {
+                    document.getElementById('pickup').value = options.pickup;
+                }
+                if (options.dropoff) {
+                    document.getElementById('dropoff').value = options.dropoff;
+                }
+                if (options.distance) {
+                    document.getElementById('distance').value = options.distance;
+                }
+                if (options.promo) {
+                    document.getElementById('promoInput').value = options.promo;
+                    applyPromoCode();
+                }
+                updateBookingFare();
+                navigateTo('booking');
+            };
+
+            // 3. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // 4. Home Page Quick Fare Widget Logic
+            const homeCabSelect = document.getElementById('homeCabType');
+            const homeDistInput = document.getElementById('homeDistance');
+            const homeFareEl = document.getElementById('homeEstimatedFare');
+            const homeBreakdownEl = document.getElementById('homeFareBreakdown');
+
+            function updateHomeFare() {
+                const opt = homeCabSelect.options[homeCabSelect.selectedIndex];
+                const base = parseFloat(opt.getAttribute('data-base')) || 5;
+                const rate = parseFloat(opt.getAttribute('data-rate')) || 1.5;
+                const dist = Math.max(1, parseFloat(homeDistInput.value) || 0);
+                const total = base + dist * rate;
+                homeFareEl.textContent = `$${total.toFixed(2)}`;
+                homeBreakdownEl.textContent = `Base $${base.toFixed(2)} + ${dist} km × $${rate.toFixed(2)}/km`;
+            }
+            homeCabSelect.addEventListener('change', updateHomeFare);
+            homeDistInput.addEventListener('input', updateHomeFare);
+            updateHomeFare();
+
+            document.getElementById('homeQuickForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                prefillBooking({
+                    pickup: document.getElementById('homePickup').value.trim(),
+                    dropoff: document.getElementById('homeDropoff').value.trim(),
+                    cab: homeCabSelect.value,
+                    distance: homeDistInput.value
+                });
+            });
+
+            // 5. Full Booking Page Fare Calculator & Promo Codes
+            const datetimeInput = document.getElementById('datetime');
+            const now = new Date();
+            now.setMinutes(now.getMinutes() + 30 - now.getTimezoneOffset());
+            datetimeInput.value = now.toISOString().slice(0, 16);
+
+            const cabTypeSelect = document.getElementById('cabType');
+            const distanceInput = document.getElementById('distance');
+            const estimatedFareEl = document.getElementById('estimatedFare');
+
+            function updateBookingFare() {
+                const opt = cabTypeSelect.options[cabTypeSelect.selectedIndex];
+                const base = parseFloat(opt.getAttribute('data-base')) || 5;
+                const rate = parseFloat(opt.getAttribute('data-rate')) || 1.5;
+                const dist = Math.max(1, parseFloat(distanceInput.value) || 0);
+
+                const distCost = dist * rate;
+                const subtotal = base + distCost;
+                const discountAmount = subtotal * (discountPercent / 100);
+                const finalTotal = subtotal - discountAmount;
+
+                document.getElementById('summaryBase').textContent = `$${base.toFixed(2)}`;
+                document.getElementById('summaryDistanceLabel').textContent = `Distance (${dist} km × $${rate.toFixed(2)}):`;
+                document.getElementById('summaryDistanceCost').textContent = `$${distCost.toFixed(2)}`;
+
+                const discountRow = document.getElementById('discountRow');
+                if (discountPercent > 0) {
+                    discountRow.classList.remove('hidden');
+                    document.getElementById('discountLabel').textContent = `Promo Discount (${discountPercent}%):`;
+                    document.getElementById('summaryDiscount').textContent = `-$${discountAmount.toFixed(2)}`;
+                } else {
+                    discountRow.classList.add('hidden');
+                }
+
+                estimatedFareEl.textContent = `$${finalTotal.toFixed(2)}`;
+            }
+
+            cabTypeSelect.addEventListener('change', updateBookingFare);
+            distanceInput.addEventListener('input', updateBookingFare);
+            updateBookingFare();
+
+            function applyPromoCode() {
+                const code = document.getElementById('promoInput').value.trim().toUpperCase();
+                const feedback = document.getElementById('promoFeedback');
+                feedback.classList.remove('hidden', 'text-green-600', 'text-red-600');
+
+                if (code === 'SAVE10') {
+                    discountPercent = 10;
+                    feedback.textContent = 'Promo SAVE10 applied! 10% discount deducted.';
+                    feedback.classList.add('text-green-600');
+                } else if (code === 'CAB15') {
+                    discountPercent = 15;
+                    feedback.textContent = 'Promo CAB15 applied! 15% discount deducted.';
+                    feedback.classList.add('text-green-600');
+                } else {
+                    discountPercent = 0;
+                    feedback.textContent = 'Invalid promo code. Try SAVE10 or CAB15.';
+                    feedback.classList.add('text-red-600');
+                }
+                updateBookingFare();
+            }
+
+            document.getElementById('applyPromoBtn').addEventListener('click', applyPromoCode);
+
+            // 6. Fleet Filter Tabs
+            const fleetTabs = document.querySelectorAll('.fleet-tab');
+            const fleetCards = document.querySelectorAll('.fleet-card');
+            fleetTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    fleetTabs.forEach(btn => {
+                        btn.classList.remove('bg-red-600', 'text-white', 'shadow-sm');
+                        btn.classList.add('text-gray-700');
+                    });
+                    tab.classList.add('bg-red-600', 'text-white', 'shadow-sm');
+                    tab.classList.remove('text-gray-700');
+
+                    const filter = tab.getAttribute('data-filter');
+                    fleetCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 7. Booking Form Submit -> Confirmation Modal
+            const bookingForm = document.getElementById('cabBookingForm');
+            const bookingModal = document.getElementById('bookingModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const opt = cabTypeSelect.options[cabTypeSelect.selectedIndex];
+                const randomRef = '#NC-' + Math.floor(10000 + Math.random() * 90000);
+
+                document.getElementById('modalRef').textContent = randomRef;
+                document.getElementById('modalService').textContent = document.getElementById('rideType').value;
+                document.getElementById('modalPickup').textContent = document.getElementById('pickup').value.trim();
+                document.getElementById('modalDropoff').textContent = document.getElementById('dropoff').value.trim();
+                document.getElementById('modalDateTime').textContent = document.getElementById('datetime').value.replace('T', ' at ');
+                document.getElementById('modalCab').textContent = opt.getAttribute('data-name');
+                document.getElementById('modalFare').textContent = estimatedFareEl.textContent;
+                document.getElementById('modalPhone').textContent = document.getElementById('phone').value.trim();
+
+                bookingModal.classList.remove('hidden');
+                bookingModal.classList.add('flex');
+            });
+
+            closeModalBtn.addEventListener('click', () => {
+                bookingModal.classList.add('hidden');
+                bookingModal.classList.remove('flex');
+                bookingForm.reset();
+                discountPercent = 0;
+                document.getElementById('promoFeedback').classList.add('hidden');
+                updateBookingFare();
+            });
+
+            bookingModal.addEventListener('click', (e) => {
+                if (e.target === bookingModal) closeModalBtn.click();
+            });
+
+            // 8. Contact Us FAQ Accordion & Support Form
+            document.querySelectorAll('.faq-toggle').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const content = btn.nextElementSibling;
+                    const icon = btn.querySelector('i');
+                    content.classList.toggle('hidden');
+                    icon.classList.toggle('rotate-180');
+                });
+            });
+
+            document.getElementById('contactSupportForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                document.getElementById('contactSuccessBanner').classList.remove('hidden');
+                e.target.reset();
+            });
+
+            // 9. Footer Newsletter
+            document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                document.getElementById('newsletterMsg').classList.remove('hidden');
+                document.getElementById('newsletterEmail').value = '';
+            });
+        });
+    </script>
+</body>
+</html>
